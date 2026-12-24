@@ -1,3 +1,4 @@
+
 use pyo3::prelude::*;
 
 /// A Python module implemented in Rust.
@@ -8,14 +9,14 @@ mod ytdlp_jsc {
 
     #[pyfunction]
     fn solve_json(player: String, challenge: Vec<String>) -> PyResult<String> {
-        let output = run(player, RuntimeType::QuickJS, challenge)
+        let output = run(player, RuntimeType::QuickJsOxide, challenge)
             .map_err(|e| PyTypeError::new_err(e.to_string()))?;
         serde_json::to_string(&output).map_err(|e| PyTypeError::new_err(e.to_string()))
     }
 
     #[pyfunction]
     fn solve(player: String, challenges: Vec<String>) -> PyResult<Vec<String>> {
-        let output = run(player, RuntimeType::QuickJS, challenges.clone())
+        let output = run(player, RuntimeType::QuickJsOxide, challenges.clone())
             .map_err(|e| PyTypeError::new_err(e.to_string()))?;
 
         match output {
@@ -25,7 +26,6 @@ mod ytdlp_jsc {
                 for (challenge, response) in challenges.iter().zip(responses.iter()) {
                     match response {
                         JsChallengeResponse::Result { data } => {
-                            // Extract the original challenge value (without type prefix)
                             let challenge_key = challenge
                                 .split_once(':')
                                 .map(|(_, c)| c)

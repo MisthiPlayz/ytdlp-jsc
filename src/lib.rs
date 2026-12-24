@@ -9,14 +9,14 @@ mod ytdlp_jsc {
 
     #[pyfunction]
     fn solve_json(player: String, challenge: Vec<String>) -> PyResult<String> {
-        let output = run(player, RuntimeType::QuickJsOxide, challenge)
+        let output = run(player, RuntimeType::Boa, challenge)
             .map_err(|e| PyTypeError::new_err(e.to_string()))?;
         serde_json::to_string(&output).map_err(|e| PyTypeError::new_err(e.to_string()))
     }
 
     #[pyfunction]
     fn solve(player: String, challenges: Vec<String>) -> PyResult<Vec<String>> {
-        let output = run(player, RuntimeType::QuickJsOxide, challenges.clone())
+        let output = run(player, RuntimeType::Boa, challenges.clone())
             .map_err(|e| PyTypeError::new_err(e.to_string()))?;
 
         match output {

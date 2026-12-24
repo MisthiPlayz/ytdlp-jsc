@@ -23,3 +23,6 @@ strip = true
 opt-level = 3
 codegen-units = 1
 panic = "abort"
+
+[patch."https://github.com/DelSkayn/rquickjs.git"]
+rquickjs = { version = "=0.14.0" }
